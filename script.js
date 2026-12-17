@@ -1,3 +1,17 @@
+// The ranch's year-end special runs through December 30 in Salem, Wisconsin.
+const bundleEnds = Date.parse('2026-12-31T00:00:00-06:00');
+const bundleElements = document.querySelectorAll('[data-bundle-offer]');
+let bundleTimer;
+function refreshBundle() {
+  clearTimeout(bundleTimer);
+  const remaining = bundleEnds - Date.now();
+  bundleElements.forEach(element => { element.hidden = !(remaining > 0); });
+  if (remaining > 0) bundleTimer = setTimeout(refreshBundle, Math.min(remaining, 86400000));
+}
+refreshBundle();
+window.addEventListener('pageshow', refreshBundle);
+document.addEventListener('visibilitychange', refreshBundle);
+
 // Navigation stays usable without JavaScript; enhancement adds the compact menu.
 const header = document.querySelector('.header');
 const siteHeader = document.querySelector('.site-header');

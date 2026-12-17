@@ -234,3 +234,33 @@ body{font-size:16px}
   .care-list{grid-template-columns:1fr;gap:13px}.guide-download{align-items:flex-start;flex-direction:column;gap:8px}
   .guide-download .text-link{font-size:12px}.file-type{display:block;margin:1px 0 0}
 }
+
+/* The notice scrolls away with the page, leaving the main navigation in place. */
+.bundle-notice:not([hidden]){display:flex;justify-content:center;align-items:center;gap:8px;min-height:44px;padding:9px 12px;background:var(--ink);color:var(--paper);text-align:center;font-size:14px;line-height:1.4}
+.bundle-notice strong,.bundle-notice span:last-child{color:#efc79a}
+.bundle-link{margin-left:14px;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.bundle-notice:focus-visible{outline-offset:-4px}
+.bundle{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(22px,3vw,44px);align-items:center;margin-bottom:56px;padding:32px 36px;background:var(--paper);color:var(--ink);border-radius:3px}
+.bundle-savings{text-align:center;color:#904a2a}
+.bundle-savings .eyebrow{margin-bottom:6px;letter-spacing:1.6px}
+.bundle-savings strong{font:54px/1 var(--serif)}
+.bundle-copy{border-left:1px solid var(--line);padding-left:clamp(22px,3vw,44px)}
+.bundle h2{font:clamp(31px,3vw,40px)/1.08 var(--serif);letter-spacing:-.5px}
+.bundle-copy p{font-size:14px;line-height:1.65;margin-top:10px}
+.bundle-actions{text-align:center;font-size:13px}
+.bundle-actions .button{gap:18px}
+.bundle-actions div a{display:inline-block;padding:12px 3px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.bundle-actions div a:hover{color:#904a2a}
+@media(max-width:900px){
+  .bundle{grid-template-columns:auto 1fr;gap:20px 28px;padding:26px;margin-bottom:38px}
+  .bundle-actions{grid-column:1/-1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 24px}
+}
+@media(max-width:600px){
+  .bundle-link{display:none}.bundle-notice:not([hidden]){font-size:13px}
+  .bundle{grid-template-columns:1fr;gap:16px;padding:22px 20px 12px}
+  .bundle-savings{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  .bundle-savings .eyebrow{margin:0;font-size:10px;letter-spacing:1.2px}
+  .bundle-savings strong{font-size:35px}
+  .bundle-copy{border-left:0;border-top:1px solid var(--line);padding:17px 0 0}
+  .bundle-actions .button{width:100%}
+}
